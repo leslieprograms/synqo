@@ -129,9 +129,9 @@ function ClaimHandleStep({
               className="min-w-0 flex-1 bg-transparent text-sm outline-none"
             />
             {status === "checking" && <Loader2 size={15} className="animate-spin text-muted" />}
-            {status === "available" && <Check size={15} className="text-green-600" />}
+            {status === "available" && <Check size={15} className="text-green-400" />}
           </div>
-          {status === "taken" && <p className="mt-1.5 text-xs text-red-600">That handle is taken.</p>}
+          {status === "taken" && <p className="mt-1.5 text-xs text-red-400">That handle is taken.</p>}
           {status === "invalid" && (
             <p className="mt-1.5 text-xs text-muted">
               2-20 characters: lowercase letters, numbers, underscores.
@@ -139,7 +139,7 @@ function ClaimHandleStep({
           )}
         </div>
 
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="text-sm text-red-400">{error}</p>}
 
         <button
           type="submit"
@@ -247,7 +247,7 @@ function PickFavoritesStep({ onFinished }: { onFinished: () => void }) {
         />
       </div>
 
-      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+      {error && <p className="mt-2 text-sm text-red-400">{error}</p>}
 
       {searching && <p className="mt-3 text-sm text-muted">Searching…</p>}
 

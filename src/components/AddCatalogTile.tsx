@@ -96,7 +96,7 @@ export function AddCatalogTile({
         </button>
       </div>
 
-      {error && <p className="mt-2 text-xs text-red-600">{error}</p>}
+      {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
       {searching && <p className="mt-2 text-xs text-muted">Searching…</p>}
       {!searching && !queryTooShort && results.length === 0 && (
         <p className="mt-2 text-xs text-muted">No results.</p>

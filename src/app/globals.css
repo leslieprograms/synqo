@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 /*
-  Synqo is deliberately a single, committed look: a quiet, near-white
-  gallery wall where cover art is the only thing allowed to carry
-  color. No dark mode toggle — the whole point is that nothing in
-  the chrome competes with the art.
+  Synqo is a single, committed look: a quiet, near-black gallery wall
+  at night where cover art is the one thing allowed to carry color.
+  No light/dark toggle — the whole point is that nothing in the
+  chrome competes with the art, so the chrome itself never changes.
 */
 :root {
-  --background: #faf8f4;
-  --surface: #ffffff;
-  --surface-muted: #f3efe6;
-  --foreground: #16161a;
-  --muted: #6b6b70;
-  --border: #e6e1d6;
+  --background: #0c0c0d;
+  --surface: #151517;
+  --surface-muted: #1c1b1a;
+  --foreground: #f3f1ea;
+  --muted: #8d8c87;
+  --border: #29282a;
 }
 
 @theme inline {
@@ -30,4 +30,27 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  position: relative;
+}
+
+/*
+  A near-invisible film-grain texture so large dark fields read as
+  fabric, not a flat color swatch — the same trick premium dark UIs
+  use to avoid banding. Fixed and behind everything, never intercepts
+  clicks.
+*/
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
 }

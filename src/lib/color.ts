@@ -28,3 +28,10 @@ export function avatarColorForSeed(seed: string): string {
   const hue = hash % 360;
   return `hsl(${hue} 45% 42%)`;
 }
+
+/** The same primary hue gradientForSeed uses, exposed on its own for glow/accent effects. */
+export function glowColorForSeed(seed: string): string {
+  const hash = hashString(seed);
+  const hue = hash % 360;
+  return `hsl(${hue} 85% 60%)`;
+}

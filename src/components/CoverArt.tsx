@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Film, Gamepad2, Tv } from "lucide-react";
-import { gradientForSeed } from "@/lib/color";
+import { glowColorForSeed, gradientForSeed } from "@/lib/color";
 import { MediaType } from "@/lib/types";
 
 const mediaIcon: Record<MediaType, typeof Film> = {
@@ -31,9 +31,14 @@ export function CoverArt({
   className?: string;
   showLabel?: boolean;
 }) {
+  const glow = glowColorForSeed(colorSeed);
+
   if (imageUrl) {
     return (
-      <div className={`relative aspect-[2/3] w-full overflow-hidden rounded-xl bg-surface-muted ${className}`}>
+      <div
+        className={`relative aspect-[2/3] w-full overflow-hidden rounded-xl bg-surface-muted transition-shadow duration-300 hover:shadow-[0_0_28px_-6px_var(--glow)] ${className}`}
+        style={{ "--glow": glow } as React.CSSProperties}
+      >
         <Image
           src={imageUrl}
           alt={title}
@@ -48,8 +53,8 @@ export function CoverArt({
   const Icon = mediaIcon[mediaType];
   return (
     <div
-      className={`relative aspect-[2/3] w-full overflow-hidden rounded-xl ${className}`}
-      style={{ backgroundImage: gradientForSeed(colorSeed) }}
+      className={`relative aspect-[2/3] w-full overflow-hidden rounded-xl transition-shadow duration-300 hover:shadow-[0_0_28px_-6px_var(--glow)] ${className}`}
+      style={{ backgroundImage: gradientForSeed(colorSeed), "--glow": glow } as React.CSSProperties}
     >
       <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/0 to-black/10" />
       <Icon
