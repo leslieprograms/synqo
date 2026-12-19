@@ -68,10 +68,6 @@ export default async function Home() {
       <main className="flex-1">
         {/* Hero */}
         <section className="relative overflow-hidden">
-          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-            <div className="absolute left-1/2 top-[-12rem] h-[28rem] w-[28rem] -translate-x-[65%] rounded-full bg-[hsl(265_70%_45%)] opacity-[0.16] blur-[110px]" />
-            <div className="absolute right-1/2 top-[-6rem] h-[24rem] w-[24rem] translate-x-[55%] rounded-full bg-[hsl(28_85%_52%)] opacity-[0.13] blur-[110px]" />
-          </div>
           <HeroSpotlight>
             <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 sm:py-28">
               <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
