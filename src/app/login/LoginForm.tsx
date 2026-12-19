@@ -51,7 +51,7 @@ export function LoginForm() {
               {verifying ? "Verifying…" : "Verify"}
             </button>
           </form>
-          {codeError && <p className="mt-2 text-xs text-red-600">{codeError}</p>}
+          {codeError && <p className="mt-2 text-xs text-red-400">{codeError}</p>}
         </div>
       </div>
     );
@@ -81,7 +81,7 @@ export function LoginForm() {
         placeholder="you@example.com"
         className="mt-5 w-full rounded-lg border border-border bg-surface px-3.5 py-2.5 text-sm outline-none focus:border-foreground"
       />
-      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+      {error && <p className="mt-2 text-sm text-red-400">{error}</p>}
       <button
         type="submit"
         disabled={pending}

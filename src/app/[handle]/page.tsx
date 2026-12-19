@@ -4,15 +4,19 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TasteProfile } from "@/components/TasteProfile";
-import { getProfile, getProfileItems, profiles } from "@/lib/seed-data";
+import { getProfile, getProfileItems } from "@/lib/seed-data";
 import { resolveCoverUrls } from "@/lib/media-api/resolve-cover";
 import { getRealProfileByHandle } from "@/lib/profile-data";
 import { getCurrentUserProfile } from "@/lib/current-profile";
 import { signOut } from "@/app/actions";
 
-export function generateStaticParams() {
-  return profiles.map((profile) => ({ handle: profile.handle }));
-}
+/**
+ * Every handle on this route reads cookies (via Supabase, to check who's
+ * signed in), which only works with a real incoming request. Without this,
+ * Next.js tries to build a static fallback shell at build time for any
+ * handle outside generateStaticParams and throws DYNAMIC_SERVER_USAGE.
+ */
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,

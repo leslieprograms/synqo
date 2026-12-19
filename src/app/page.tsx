@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TasteProfile } from "@/components/TasteProfile";
+import { HeroSpotlight } from "@/components/HeroSpotlight";
 import { getProfile, getProfileItems } from "@/lib/seed-data";
 import { resolveCoverUrls } from "@/lib/media-api/resolve-cover";
 import { getCurrentUserProfile } from "@/lib/current-profile";
@@ -66,28 +67,32 @@ export default async function Home() {
       />
       <main className="flex-1">
         {/* Hero */}
-        <section className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 sm:py-28">
-          <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-            One page for everything you watch and play.
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-foreground/80 text-balance">
-            Skip the long-winded reviews and scattered lists. Put your movies, TV shows, and games in one spot, 
-            drop the link in your group chat, and settle what to watch in minutes.
-          </p>
-          <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-            <Link
-              href={primaryHref}
-              className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
-            >
-              {primaryLabel}
-            </Link>
-            <a
-              href="#example"
-              className="rounded-full border border-border px-6 py-3 text-sm font-medium text-foreground transition-colors hover:border-foreground"
-            >
-              See a real page first ↓
-            </a>
-          </div>
+        <section className="relative overflow-hidden">
+          <HeroSpotlight>
+            <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 sm:py-28">
+              <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+                One page for everything you watch and play.
+              </h1>
+              <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-foreground/80 text-balance">
+                Skip the long-winded reviews and scattered lists. Put your movies, TV shows, and games in one spot,
+                drop the link in your group chat, and settle what to watch in minutes.
+              </p>
+              <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+                <Link
+                  href={primaryHref}
+                  className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
+                >
+                  {primaryLabel}
+                </Link>
+                <a
+                  href="#example"
+                  className="rounded-full border border-border px-6 py-3 text-sm font-medium text-foreground transition-colors hover:border-foreground"
+                >
+                  See a real page first ↓
+                </a>
+              </div>
+            </div>
+          </HeroSpotlight>
         </section>
 
         {/* Live example */}
@@ -104,7 +109,8 @@ export default async function Home() {
             <div className="overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
               <TasteProfile profile={example} coverUrls={coverUrls} />
             </div>
-            <p className="mt-4 text-center text-sm text-muted">
+            {/*Make text bigger */}
+            <p className="mt-4 text-center text-lg text-muted">
               Nothing staged for this screenshot.{" "}
               <Link href="/keanu" className="text-foreground underline underline-offset-2">
                 Open {example.displayName}&rsquo;s full page →
